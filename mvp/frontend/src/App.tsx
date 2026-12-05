@@ -5,7 +5,7 @@ import {
   Trash2, CheckCircle2, AlertTriangle, X, Menu
 } from 'lucide-react'
 
-const API = 'http://localhost:8089/api'
+const API = 'https://flowops-api-5t62.onrender.com/api'
 
 type Inventory = { id:number; sku:string; productName:string; warehouse:string; quantity:number; reorderLevel:number; unitCost:number }
 type Supplier = { id:number; name:string; email:string; phone:string; address:string; leadTimeDays:number }
@@ -222,3 +222,4 @@ function ReportsPage({download,inventory}:{download:(p:string)=>void;inventory:I
   ]
   return <div className="content"><div className="page-heading"><div><h2>Reports & exports</h2><p>CSV exports that match the selected filters.</p></div></div><div className="toolbar report-filters"><select value={warehouse} onChange={e=>setWarehouse(e.target.value)}><option value="">All warehouses</option>{warehouses.map(w=><option key={w}>{w}</option>)}</select><select value={status} onChange={e=>setStatus(e.target.value)}><option value="">All stock statuses</option><option value="HEALTHY">Healthy</option><option value="LOW_STOCK">Low stock</option><option value="OUT_OF_STOCK">Out of stock</option></select><label>Date from<input type="date" value={dateFrom} onChange={e=>setDateFrom(e.target.value)}/></label><label>Date to<input type="date" value={dateTo} onChange={e=>setDateTo(e.target.value)}/></label></div><div className="report-grid">{reports.map(([title,desc,path])=><article className="report-card" key={title}><div className="report-icon"><FileBarChart size={21}/></div><div><h3>{title}</h3><p>{desc}</p></div><button className="secondary" onClick={()=>download(path)}><Download size={16}/>Export CSV</button></article>)}</div></div>
 }
+
